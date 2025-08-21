@@ -1,5 +1,5 @@
 terraform {
-  source = "../../../../../../../../mini-elon-modules//local_storage"
+  source = "git@github.com:backendken/mini-mod.git//local_storage"
 }
 
 include {
