@@ -7,3 +7,5 @@ Works entirely locally - no AWS credentials needed!
 - environments/
   - sandbox/     (auto-approved changes)
   - production/  (requires PR approval)
+
+## Testing Atlantis PR Automation
