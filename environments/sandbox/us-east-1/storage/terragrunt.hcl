@@ -16,3 +16,7 @@ inputs = {
     ManagedBy   = "Terragrunt"
   }
 }
+
+# Demo: Adding monitoring configuration
+# This change will trigger Atlantis to run terragrunt plan
+# Modified at $(date +"%Y-%m-%d %H:%M:%S")

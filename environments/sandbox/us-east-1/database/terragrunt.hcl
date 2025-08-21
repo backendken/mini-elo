@@ -16,3 +16,5 @@ inputs = {
     Environment = "sandbox"
   }
 }
+
+# Enable point-in-time recovery
