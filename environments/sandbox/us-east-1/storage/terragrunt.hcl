@@ -16,3 +16,6 @@ inputs = {
     ManagedBy   = "Terragrunt"
   }
 }
+
+# Demo: Enhanced storage configuration
+# Triggering Atlantis automation
