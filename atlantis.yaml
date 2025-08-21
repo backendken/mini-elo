@@ -1,0 +1,44 @@
+version: 3
+automerge: false
+parallel_plan: true
+parallel_apply: false
+
+projects:
+- name: sandbox-storage
+  dir: environments/sandbox/us-east-1/storage
+  workspace: default
+  terraform_version: v1.5.0
+  workflow: terragrunt
+  autoplan:
+    when_modified: ["*.hcl", "*.tf"]
+    enabled: true
+
+- name: sandbox-database
+  dir: environments/sandbox/us-east-1/database
+  workspace: default
+  terraform_version: v1.5.0
+  workflow: terragrunt
+  autoplan:
+    when_modified: ["*.hcl", "*.tf"]
+    enabled: true
+
+- name: production-storage
+  dir: environments/production/us-east-1/storage
+  workspace: default
+  terraform_version: v1.5.0
+  workflow: terragrunt
+  autoplan:
+    when_modified: ["*.hcl", "*.tf"]
+    enabled: true
+  apply_requirements: [approved, mergeable]
+
+workflows:
+  terragrunt:
+    plan:
+      steps:
+      - init:
+          extra_args: ["-upgrade"]
+      - run: terragrunt plan -no-color -input=false -out=$PLANFILE
+    apply:
+      steps:
+      - run: terragrunt apply -no-color -input=false $PLANFILE
